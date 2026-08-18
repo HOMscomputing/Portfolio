@@ -550,14 +550,27 @@
 			.skill-top {
 				display: flex;
 				justify-content: space-between;
+				align-items: center;
 				font-size: 13px;
 				margin-bottom: 7px;
+				gap: 10px;
 			}
-			.skill-top .badge-tag {
+			.skill-top > span:first-child {
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+			}
+			.badge-tag {
+				display: inline-flex;
+				align-items: center;
+				flex-shrink: 0;
 				font-size: 10.5px;
-				padding: 2px 8px;
+				font-weight: 600;
+				line-height: 1;
+				padding: 4px 9px;
 				border-radius: 999px;
 				letter-spacing: 0.03em;
+				white-space: nowrap;
 			}
 			.bar-track {
 				height: 6px;
