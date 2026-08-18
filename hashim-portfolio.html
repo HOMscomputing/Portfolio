@@ -1,0 +1,2752 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Hashim Omar Mohamed — @hashim0m4r</title>
+		<link
+			rel="icon"
+			type="image/svg+xml"
+			href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F172A'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='JetBrains Mono, monospace' font-size='36' font-weight='700' fill='%2310B981'%3E%3E%3C/text%3E%3C/svg%3E"
+		/>
+		<meta
+			name="description"
+			content="Full-Stack Web Developer, AI Systems Architect, Cisco Network Engineer in Training, and student leader."
+		/>
+
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap"
+			rel="stylesheet"
+		/>
+
+		<style>
+			:root {
+				--bg: #090d16;
+				--bg2: #0f172a;
+				--card: #1e293b;
+				--border: rgba(255, 255, 255, 0.08);
+				--emerald: #10b981;
+				--cyan: #06b6d4;
+				--violet: #8b5cf6;
+				--text: #f8fafc;
+				--muted: #94a3b8;
+			}
+
+			* {
+				box-sizing: border-box;
+			}
+			html {
+				scroll-behavior: smooth;
+			}
+			body {
+				margin: 0;
+				background: var(--bg);
+				color: var(--text);
+				font-family: "Inter", system-ui, sans-serif;
+				overflow-x: hidden;
+			}
+
+			::selection {
+				background: var(--emerald);
+				color: #06120c;
+			}
+
+			h1,
+			h2,
+			h3,
+			h4 {
+				font-family: "Space Grotesk", "Inter", sans-serif;
+				margin: 0;
+			}
+			code,
+			.mono,
+			.terminal,
+			.badge,
+			.stat-label {
+				font-family: "JetBrains Mono", monospace;
+			}
+
+			a {
+				color: inherit;
+				text-decoration: none;
+			}
+
+			::-webkit-scrollbar {
+				width: 10px;
+			}
+			::-webkit-scrollbar-track {
+				background: var(--bg);
+			}
+			::-webkit-scrollbar-thumb {
+				background: #253046;
+				border-radius: 8px;
+			}
+
+			:focus-visible {
+				outline: 2px solid var(--emerald);
+				outline-offset: 3px;
+				border-radius: 4px;
+			}
+
+			/* --- background grid + glow --- */
+			.grid-bg {
+				position: fixed;
+				inset: 0;
+				z-index: 0;
+				pointer-events: none;
+				background-image:
+					linear-gradient(
+						rgba(255, 255, 255, 0.035) 1px,
+						transparent 1px
+					),
+					linear-gradient(
+						90deg,
+						rgba(255, 255, 255, 0.035) 1px,
+						transparent 1px
+					);
+				background-size: 42px 42px;
+				mask-image: radial-gradient(
+					ellipse 90% 60% at 50% 0%,
+					#000 30%,
+					transparent 90%
+				);
+			}
+			.glow-orb {
+				position: absolute;
+				border-radius: 50%;
+				filter: blur(110px);
+				opacity: 0.28;
+				pointer-events: none;
+			}
+
+			.wrap {
+				max-width: 1180px;
+				margin: 0 auto;
+				padding: 0 24px;
+				position: relative;
+				z-index: 1;
+			}
+			section {
+				position: relative;
+				z-index: 1;
+				padding: 100px 0;
+			}
+			@media (max-width: 640px) {
+				section {
+					padding: 64px 0;
+				}
+			}
+
+			.eyebrow {
+				display: inline-flex;
+				align-items: center;
+				gap: 8px;
+				font-family: "JetBrains Mono", monospace;
+				font-size: 12px;
+				letter-spacing: 0.14em;
+				text-transform: uppercase;
+				color: var(--emerald);
+				padding: 6px 12px;
+				border: 1px solid rgba(16, 185, 129, 0.3);
+				border-radius: 999px;
+				background: rgba(16, 185, 129, 0.06);
+			}
+			.eyebrow .dot {
+				width: 6px;
+				height: 6px;
+				border-radius: 50%;
+				background: var(--emerald);
+				box-shadow: 0 0 8px var(--emerald);
+			}
+
+			.section-title {
+				font-size: clamp(28px, 4vw, 40px);
+				font-weight: 700;
+				margin-top: 16px;
+				letter-spacing: -0.01em;
+			}
+			.section-sub {
+				color: var(--muted);
+				font-size: 16px;
+				max-width: 640px;
+				margin-top: 12px;
+				line-height: 1.6;
+			}
+
+			/* --- nav --- */
+			header.nav {
+				position: sticky;
+				top: 0;
+				z-index: 50;
+				backdrop-filter: blur(14px);
+				background: rgba(9, 13, 22, 0.72);
+				border-bottom: 1px solid var(--border);
+			}
+			.nav-inner {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				padding: 16px 24px;
+				max-width: 1180px;
+				margin: 0 auto;
+			}
+			.brand {
+				font-family: "JetBrains Mono", monospace;
+				font-weight: 700;
+				font-size: 15px;
+				display: flex;
+				gap: 8px;
+				align-items: center;
+			}
+			.brand .caret {
+				color: var(--emerald);
+			}
+			nav.links {
+				display: flex;
+				gap: 28px;
+				font-size: 14px;
+				color: var(--muted);
+			}
+			nav.links a:hover {
+				color: var(--text);
+			}
+			@media (max-width: 780px) {
+				nav.links {
+					display: none;
+				}
+			}
+
+			/* --- hero --- */
+			.hero {
+				padding-top: 110px;
+				padding-bottom: 90px;
+			}
+			.hero-grid {
+				display: grid;
+				grid-template-columns: 1.1fr 0.9fr;
+				gap: 56px;
+				align-items: center;
+			}
+			@media (max-width: 900px) {
+				.hero-grid {
+					grid-template-columns: 1fr;
+					gap: 40px;
+				}
+			}
+
+			.status-pill {
+				display: inline-flex;
+				align-items: center;
+				gap: 10px;
+				border: 1px solid rgba(16, 185, 129, 0.35);
+				background: rgba(16, 185, 129, 0.07);
+				padding: 8px 14px;
+				border-radius: 999px;
+				font-size: 13px;
+				color: #a7f3d0;
+				margin-bottom: 22px;
+			}
+			.pulse {
+				width: 8px;
+				height: 8px;
+				border-radius: 50%;
+				background: var(--emerald);
+				position: relative;
+			}
+			.pulse::after {
+				content: "";
+				position: absolute;
+				inset: -4px;
+				border-radius: 50%;
+				background: var(--emerald);
+				animation: pulse 1.8s ease-out infinite;
+			}
+			@keyframes pulse {
+				0% {
+					opacity: 0.6;
+					transform: scale(1);
+				}
+				100% {
+					opacity: 0;
+					transform: scale(2.4);
+				}
+			}
+
+			.hero h1 {
+				font-size: clamp(36px, 5.4vw, 58px);
+				line-height: 1.05;
+				letter-spacing: -0.02em;
+				font-weight: 700;
+			}
+			.hero .name-accent {
+				background: linear-gradient(90deg, var(--emerald), var(--cyan));
+				-webkit-background-clip: text;
+				background-clip: text;
+				color: transparent;
+			}
+
+			.typed-line {
+				font-family: "JetBrains Mono", monospace;
+				font-size: clamp(15px, 2vw, 19px);
+				color: var(--cyan);
+				margin-top: 18px;
+				min-height: 28px;
+			}
+			.typed-line .cursor {
+				display: inline-block;
+				width: 9px;
+				background: var(--cyan);
+				margin-left: 2px;
+				animation: blink 1s step-end infinite;
+			}
+			@keyframes blink {
+				50% {
+					opacity: 0;
+				}
+			}
+
+			.hero p.bio {
+				color: var(--muted);
+				font-size: 16px;
+				line-height: 1.7;
+				margin-top: 22px;
+				max-width: 540px;
+			}
+
+			.cta-row {
+				display: flex;
+				gap: 14px;
+				margin-top: 32px;
+				flex-wrap: wrap;
+			}
+			.btn {
+				display: inline-flex;
+				align-items: center;
+				gap: 8px;
+				padding: 13px 22px;
+				border-radius: 10px;
+				font-weight: 600;
+				font-size: 14px;
+				cursor: pointer;
+				border: 1px solid transparent;
+				transition:
+					transform 0.15s ease,
+					box-shadow 0.15s ease;
+			}
+			.btn:hover {
+				transform: translateY(-2px);
+			}
+			.btn-primary {
+				background: linear-gradient(135deg, var(--emerald), #059669);
+				color: #052e20;
+				box-shadow: 0 0 0 rgba(16, 185, 129, 0);
+			}
+			.btn-primary:hover {
+				box-shadow: 0 8px 30px rgba(16, 185, 129, 0.35);
+			}
+			.btn-ghost {
+				background: transparent;
+				border-color: var(--border);
+				color: var(--text);
+			}
+			.btn-ghost:hover {
+				border-color: rgba(255, 255, 255, 0.25);
+			}
+
+			/* --- terminal signature --- */
+			.terminal {
+				background: linear-gradient(180deg, #0d1420, #0a0f19);
+				border: 1px solid var(--border);
+				border-radius: 14px;
+				box-shadow:
+					0 30px 80px rgba(0, 0, 0, 0.55),
+					inset 0 1px 0 rgba(255, 255, 255, 0.03);
+				overflow: hidden;
+			}
+			.term-bar {
+				display: flex;
+				align-items: center;
+				gap: 8px;
+				padding: 12px 16px;
+				background: rgba(255, 255, 255, 0.02);
+				border-bottom: 1px solid var(--border);
+			}
+			.term-dot {
+				width: 11px;
+				height: 11px;
+				border-radius: 50%;
+			}
+			.term-body {
+				padding: 20px 20px 24px;
+				font-size: 13.5px;
+				line-height: 1.85;
+				min-height: 300px;
+			}
+			.term-prompt {
+				color: var(--emerald);
+			}
+			.term-path {
+				color: var(--cyan);
+			}
+			.term-out {
+				color: var(--muted);
+				white-space: pre-wrap;
+			}
+			.term-key {
+				color: #e2e8f0;
+			}
+			.term-val {
+				color: var(--violet);
+			}
+			#termLog {
+				white-space: pre-wrap;
+			}
+
+			/* --- cards / glass --- */
+			.card {
+				background: var(--card);
+				border: 1px solid var(--border);
+				border-radius: 14px;
+				padding: 26px;
+				position: relative;
+				transition:
+					transform 0.2s ease,
+					border-color 0.2s ease,
+					box-shadow 0.2s ease;
+			}
+			.card:hover {
+				transform: translateY(-4px);
+				border-color: rgba(16, 185, 129, 0.35);
+				box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+			}
+			.card::before {
+				content: "";
+				position: absolute;
+				inset: 0;
+				border-radius: 14px;
+				padding: 1px;
+				background: linear-gradient(
+					135deg,
+					rgba(16, 185, 129, 0),
+					rgba(16, 185, 129, 0)
+				);
+				transition: background 0.2s ease;
+				pointer-events: none;
+			}
+
+			/* --- about --- */
+			.about-grid {
+				display: grid;
+				grid-template-columns: 1fr 1fr;
+				gap: 40px;
+				align-items: start;
+			}
+			@media (max-width: 860px) {
+				.about-grid {
+					grid-template-columns: 1fr;
+				}
+			}
+			.about-grid p {
+				color: var(--muted);
+				line-height: 1.8;
+				font-size: 15.5px;
+				margin-bottom: 16px;
+			}
+			.about-grid p b {
+				color: var(--text);
+				font-weight: 600;
+			}
+
+			.fact-list {
+				display: flex;
+				flex-direction: column;
+				gap: 14px;
+			}
+			.fact {
+				display: flex;
+				gap: 14px;
+				align-items: flex-start;
+				padding: 16px;
+				border: 1px solid var(--border);
+				border-radius: 12px;
+				background: rgba(255, 255, 255, 0.015);
+			}
+			.fact-icon {
+				width: 34px;
+				height: 34px;
+				border-radius: 9px;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				flex-shrink: 0;
+				font-size: 15px;
+			}
+			.fact h3 {
+				font-size: 14px;
+				font-weight: 600;
+				margin: 0 0 2px;
+			}
+
+			/* --- skills --- */
+			.skill-tabs {
+				display: flex;
+				gap: 10px;
+				flex-wrap: wrap;
+				margin: 30px 0 34px;
+			}
+			.tab-btn {
+				padding: 9px 16px;
+				border-radius: 999px;
+				border: 1px solid var(--border);
+				background: transparent;
+				color: var(--muted);
+				font-size: 13px;
+				cursor: pointer;
+				font-family: "JetBrains Mono", monospace;
+			}
+			.tab-btn.active {
+				background: rgba(16, 185, 129, 0.1);
+				border-color: rgba(16, 185, 129, 0.4);
+				color: var(--emerald);
+			}
+
+			.skill-grid {
+				display: grid;
+				grid-template-columns: repeat(3, 1fr);
+				gap: 22px;
+			}
+			@media (max-width: 900px) {
+				.skill-grid {
+					grid-template-columns: 1fr;
+				}
+			}
+
+			.skill-cat-title {
+				display: flex;
+				align-items: center;
+				gap: 10px;
+				font-size: 16px;
+				font-weight: 600;
+				margin: 0 0 18px;
+			}
+			.cat-icon {
+				width: 30px;
+				height: 30px;
+				border-radius: 8px;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				font-size: 14px;
+			}
+
+			.skill-row {
+				margin-bottom: 16px;
+			}
+			.skill-row:last-child {
+				margin-bottom: 0;
+			}
+			.skill-top {
+				display: flex;
+				justify-content: space-between;
+				font-size: 13px;
+				margin-bottom: 7px;
+			}
+			.skill-top .badge-tag {
+				font-size: 10.5px;
+				padding: 2px 8px;
+				border-radius: 999px;
+				letter-spacing: 0.03em;
+			}
+			.bar-track {
+				height: 6px;
+				border-radius: 999px;
+				background: rgba(255, 255, 255, 0.06);
+				overflow: hidden;
+			}
+			.bar-fill {
+				height: 100%;
+				border-radius: 999px;
+				width: 0%;
+				transition: width 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+			}
+
+			/* --- ai environment --- */
+			.env-grid {
+				display: grid;
+				grid-template-columns: 1.15fr 0.85fr;
+				gap: 32px;
+				align-items: start;
+			}
+			@media (max-width: 900px) {
+				.env-grid {
+					grid-template-columns: 1fr;
+				}
+			}
+			.env-spec {
+				display: flex;
+				flex-direction: column;
+				gap: 12px;
+			}
+			.env-row {
+				display: flex;
+				justify-content: space-between;
+				padding: 12px 16px;
+				border: 1px solid var(--border);
+				border-radius: 10px;
+				background: rgba(255, 255, 255, 0.015);
+				font-size: 13.5px;
+			}
+			.env-row span:first-child {
+				color: var(--muted);
+			}
+			.env-row span:last-child {
+				font-family: "JetBrains Mono", monospace;
+				color: var(--cyan);
+			}
+
+			/* --- projects --- */
+			.filter-row {
+				display: flex;
+				gap: 10px;
+				flex-wrap: wrap;
+				margin: 28px 0 32px;
+			}
+			.proj-grid {
+				display: grid;
+				grid-template-columns: repeat(2, 1fr);
+				gap: 20px;
+			}
+			@media (max-width: 860px) {
+				.proj-grid {
+					grid-template-columns: 1fr;
+				}
+			}
+			.proj-card {
+				cursor: pointer;
+				padding: 16px;
+			}
+			.proj-thumb {
+				width: 100%;
+				aspect-ratio: 16/9;
+				border-radius: 10px;
+				overflow: hidden;
+				margin-bottom: 16px;
+				border: 1px dashed var(--border);
+				background: repeating-linear-gradient(
+					135deg,
+					rgba(255, 255, 255, 0.025),
+					rgba(255, 255, 255, 0.025) 10px,
+					rgba(255, 255, 255, 0.05) 10px,
+					rgba(255, 255, 255, 0.05) 20px
+				);
+			}
+			.proj-thumb img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				display: block;
+			}
+			.proj-tag {
+				display: inline-block;
+				font-size: 11px;
+				padding: 4px 10px;
+				border-radius: 999px;
+				font-family: "JetBrains Mono", monospace;
+				margin-bottom: 14px;
+			}
+			.proj-desc {
+				color: var(--muted);
+				font-size: 13.5px;
+				line-height: 1.6;
+				margin-bottom: 14px;
+			}
+			.proj-title {
+				font-size: 17px;
+				font-weight: 600;
+				margin: 0 0 8px;
+			}
+			.tech-pills {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 8px;
+			}
+			.proj-featured {
+				border-color: rgba(16, 185, 129, 0.4);
+			}
+			.featured-ribbon {
+				display: inline-flex;
+				align-items: center;
+				gap: 6px;
+				font-size: 10.5px;
+				font-family: "JetBrains Mono", monospace;
+				letter-spacing: 0.06em;
+				text-transform: uppercase;
+				color: var(--emerald);
+				padding: 4px 10px;
+				border-radius: 999px;
+				background: rgba(16, 185, 129, 0.1);
+				border: 1px solid rgba(16, 185, 129, 0.3);
+				margin-bottom: 12px;
+			}
+			.tech-pill {
+				font-size: 11.5px;
+				padding: 5px 10px;
+				border-radius: 8px;
+				background: rgba(255, 255, 255, 0.05);
+				color: var(--muted);
+				border: 1px solid var(--border);
+				font-family: "JetBrains Mono", monospace;
+			}
+			.proj-hide {
+				display: none !important;
+			}
+
+			/* modal */
+			.modal-overlay {
+				position: fixed;
+				inset: 0;
+				background: rgba(4, 7, 13, 0.75);
+				backdrop-filter: blur(6px);
+				display: none;
+				align-items: center;
+				justify-content: center;
+				z-index: 100;
+				padding: 24px;
+			}
+			.modal-overlay.open {
+				display: flex;
+			}
+			.modal-box {
+				max-width: 560px;
+				width: 100%;
+				background: #101827;
+				border: 1px solid var(--border);
+				border-radius: 16px;
+				padding: 32px;
+				box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6);
+			}
+			.modal-close {
+				float: right;
+				background: none;
+				border: none;
+				color: var(--muted);
+				font-size: 22px;
+				cursor: pointer;
+				line-height: 1;
+			}
+
+			/* --- leadership --- */
+			.lead-wrap {
+				display: grid;
+				grid-template-columns: 0.9fr 1.1fr;
+				gap: 44px;
+				align-items: center;
+			}
+			@media (max-width: 900px) {
+				.lead-wrap {
+					grid-template-columns: 1fr;
+				}
+			}
+			.lead-badge {
+				display: inline-flex;
+				align-items: center;
+				gap: 10px;
+				padding: 10px 16px;
+				border-radius: 999px;
+				background: rgba(139, 92, 246, 0.1);
+				border: 1px solid rgba(139, 92, 246, 0.35);
+				color: #c4b5fd;
+				font-size: 12.5px;
+				font-family: "JetBrains Mono", monospace;
+			}
+			.lead-item {
+				display: flex;
+				gap: 14px;
+				padding: 16px 0;
+				border-bottom: 1px solid var(--border);
+			}
+			.lead-item:last-child {
+				border-bottom: none;
+			}
+			.lead-num {
+				font-family: "JetBrains Mono", monospace;
+				color: var(--violet);
+				font-size: 13px;
+				padding-top: 2px;
+			}
+			.lead-item h4 {
+				font-size: 15px;
+				margin-bottom: 4px;
+			}
+			.lead-item p {
+				color: var(--muted);
+				font-size: 13.5px;
+				line-height: 1.6;
+				margin: 0;
+			}
+
+			/* --- footer / contact --- */
+			footer {
+				border-top: 1px solid var(--border);
+				padding: 80px 0 40px;
+				position: relative;
+				z-index: 1;
+			}
+			.contact-term {
+				max-width: 640px;
+				margin: 0 auto 50px;
+			}
+			.footer-links {
+				display: flex;
+				justify-content: center;
+				gap: 28px;
+				flex-wrap: wrap;
+				margin-bottom: 30px;
+				font-size: 14px;
+			}
+			.footer-links a {
+				color: var(--muted);
+				display: flex;
+				align-items: center;
+				gap: 8px;
+			}
+			.footer-links a:hover {
+				color: var(--emerald);
+			}
+			.footer-bottom {
+				text-align: center;
+				color: #475569;
+				font-size: 12.5px;
+				font-family: "JetBrains Mono", monospace;
+			}
+
+			.reveal {
+				opacity: 0;
+				transform: translateY(24px);
+				transition:
+					opacity 0.7s ease,
+					transform 0.7s ease;
+			}
+			.reveal.in {
+				opacity: 1;
+				transform: translateY(0);
+			}
+
+			/* --- intro boot overlay --- */
+			.intro-overlay {
+				position: fixed;
+				inset: 0;
+				z-index: 300;
+				background: var(--bg);
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				transition:
+					opacity 0.6s ease,
+					visibility 0.6s ease;
+			}
+			.intro-overlay.hide {
+				opacity: 0;
+				visibility: hidden;
+				pointer-events: none;
+			}
+			.intro-content {
+				font-family: "JetBrains Mono", monospace;
+				font-size: clamp(15px, 2.6vw, 19px);
+				color: var(--muted);
+				text-align: left;
+			}
+			.intro-content .line {
+				margin-bottom: 6px;
+				min-height: 1.4em;
+			}
+			.intro-content .ok {
+				color: var(--emerald);
+			}
+			body.no-scroll {
+				overflow: hidden;
+			}
+
+			@media (prefers-reduced-motion: reduce) {
+				* {
+					animation-duration: 0.001ms !important;
+					animation-iteration-count: 1 !important;
+					transition-duration: 0.001ms !important;
+					scroll-behavior: auto !important;
+				}
+			}
+		</style>
+	</head>
+	<body class="no-scroll">
+		<div class="intro-overlay" id="introOverlay">
+			<div class="intro-content" id="introContent"></div>
+		</div>
+		<noscript
+			><style>
+				.intro-overlay {
+					display: none !important;
+				}
+				body.no-scroll {
+					overflow: auto !important;
+				}
+			</style></noscript
+		>
+
+		<div class="grid-bg"></div>
+		<div
+			class="glow-orb"
+			style="
+				width: 520px;
+				height: 520px;
+				background: var(--emerald);
+				top: -140px;
+				left: -120px;
+			"
+		></div>
+		<div
+			class="glow-orb"
+			style="
+				width: 460px;
+				height: 460px;
+				background: var(--violet);
+				top: 600px;
+				right: -160px;
+			"
+		></div>
+		<div
+			class="glow-orb"
+			style="
+				width: 400px;
+				height: 400px;
+				background: var(--cyan);
+				top: 1600px;
+				left: -100px;
+			"
+		></div>
+
+		<header class="nav">
+			<div class="nav-inner">
+				<div class="brand">
+					<span class="caret">&gt;</span> hashi<span
+						style="color: var(--muted)"
+						>@</span
+					>dev-box
+				</div>
+				<nav class="links">
+					<a href="#about">about</a>
+					<a href="#stack">stack</a>
+					<a href="#env">environment</a>
+					<a href="#projects">projects</a>
+					<a href="#leadership">leadership</a>
+					<a href="#contact">contact</a>
+				</nav>
+				<a
+					href="#contact"
+					class="btn btn-primary"
+					style="padding: 9px 16px; font-size: 13px"
+					>Get In Touch</a
+				>
+			</div>
+		</header>
+
+		<!-- HERO -->
+		<section class="hero">
+			<div class="wrap hero-grid">
+				<div>
+					<div class="status-pill">
+						<span class="pulse"></span> Available for Full-Stack
+						&amp; Systems Projects
+					</div>
+					<div
+						class="mono"
+						style="
+							color: var(--emerald);
+							font-size: 15px;
+							letter-spacing: 0.02em;
+							margin-bottom: 10px;
+						"
+					>
+						hashim<span style="color: var(--muted)">@</span
+						>dev-box<span style="color: var(--muted)">:~$</span>
+					</div>
+					<h1>
+						Hashim Omar <span class="name-accent">Mohamed</span>
+					</h1>
+					<div class="typed-line">
+						<span id="typedText"></span
+						><span class="cursor">&nbsp;</span>
+					</div>
+					<p class="bio">
+						I'm a self-taught and university-trained developer based
+						in Dar es Salaam, Tanzania — building Django backends,
+						React interfaces, and React Native mobile apps,
+						alongside enterprise network topologies. I also
+						orchestrate local AI tooling and lead through
+						governance, public speaking, and executive
+						representation.
+					</p>
+					<div class="cta-row">
+						<a href="#projects" class="btn btn-primary"
+							>View Work →</a
+						>
+						<a href="#contact" class="btn btn-ghost"
+							>Get In Touch</a
+						>
+					</div>
+				</div>
+
+				<div class="terminal">
+					<div class="term-bar">
+						<span
+							class="term-dot"
+							style="background: #ef4444"
+						></span>
+						<span
+							class="term-dot"
+							style="background: #eab308"
+						></span>
+						<span
+							class="term-dot"
+							style="background: #22c55e"
+						></span>
+						<span
+							style="
+								margin-left: 8px;
+								color: var(--muted);
+								font-size: 12px;
+							"
+							>hashi@dev-box: ~</span
+						>
+					</div>
+					<div class="term-body">
+						<span id="termLog"></span
+						><span class="cursor" style="background: var(--emerald)"
+							>&nbsp;</span
+						>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ABOUT -->
+		<section id="about">
+			<div class="wrap reveal">
+				<span class="eyebrow"
+					><span class="dot"></span> 01 — About</span
+				>
+				<h2 class="section-title">
+					Where systems, networks, and people meet.
+				</h2>
+
+				<div class="about-grid" style="margin-top: 36px">
+					<div>
+						<p>
+							I build across the full stack of a modern web
+							product — <b>Python/Django</b> for backend logic and
+							data modeling, <b>React</b> for interfaces on the
+							web, and <b>React Native</b> for mobile apps. That
+							range comes from a habit of following a problem from
+							the database schema all the way to the screen
+							someone actually taps.
+						</p>
+						<p>
+							Alongside software, I'm building toward
+							<b>Cisco CCNA</b>-level networking competence:
+							VLANs, inter-VLAN routing, spanning tree, and
+							redundancy protocols — the infrastructure layer most
+							web developers never touch, but that I treat as part
+							of the same system.
+						</p>
+						<p>
+							I also run a local AI development environment
+							orchestrated through <b>Codex CLI</b> and a custom
+							<b>OmniRoute</b> proxy, routing prompts across
+							multiple model providers from a single terminal.
+							It's a builder's answer to a builder's problem: one
+							interface, several engines underneath.
+						</p>
+					</div>
+
+					<div class="fact-list">
+						<div class="fact">
+							<div
+								class="fact-icon"
+								style="
+									background: rgba(6, 182, 212, 0.12);
+									color: var(--cyan);
+								"
+							>
+								📍
+							</div>
+							<div>
+								<h3>Based in</h3>
+								<span
+									style="
+										color: var(--muted);
+										font-size: 13.5px;
+									"
+									>Dar es Salaam, Tanzania</span
+								>
+							</div>
+						</div>
+						<div class="fact">
+							<div
+								class="fact-icon"
+								style="
+									background: rgba(16, 185, 129, 0.12);
+									color: var(--emerald);
+								"
+							>
+								🎓
+							</div>
+							<div>
+								<h3>Focus</h3>
+								<span
+									style="
+										color: var(--muted);
+										font-size: 13.5px;
+									"
+									>Backend systems · Networking · Local AI
+									orchestration</span
+								>
+							</div>
+						</div>
+						<div class="fact">
+							<div
+								class="fact-icon"
+								style="
+									background: rgba(139, 92, 246, 0.12);
+									color: var(--violet);
+								"
+							>
+								🏛️
+							</div>
+							<div>
+								<h3>Leadership</h3>
+								<span
+									style="
+										color: var(--muted);
+										font-size: 13.5px;
+									"
+									>Governance, public speaking &amp; executive
+									representation</span
+								>
+							</div>
+						</div>
+						<div class="fact">
+							<div
+								class="fact-icon"
+								style="
+									background: rgba(6, 182, 212, 0.12);
+									color: var(--cyan);
+								"
+							>
+								💻
+							</div>
+							<div>
+								<h3>Handle</h3>
+								<span
+									style="
+										color: var(--muted);
+										font-size: 13.5px;
+									"
+									>github.com/HOMscomputing</span
+								>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- SKILLS / STACK -->
+		<section id="stack">
+			<div class="wrap reveal">
+				<span class="eyebrow"
+					><span class="dot"></span> 02 — Tech Stack</span
+				>
+				<h2 class="section-title">Skill Matrix</h2>
+				<p class="section-sub">
+					Categorized by domain, with an honest read on depth — not
+					everything is claimed as mastery.
+				</p>
+
+				<div class="skill-grid" style="margin-top: 36px">
+					<!-- Web/Mobile -->
+					<div class="card">
+						<h3 class="skill-cat-title">
+							<span
+								class="cat-icon"
+								style="
+									background: rgba(6, 182, 212, 0.12);
+									color: var(--cyan);
+								"
+								>⌘</span
+							>
+							Web &amp; Mobile
+						</h3>
+
+						<div class="skill-row">
+							<div class="skill-top">
+								<span>Python &amp; Django</span
+								><span
+									class="badge-tag"
+									style="
+										background: rgba(16, 185, 129, 0.15);
+										color: var(--emerald);
+									"
+									>Primary</span
+								>
+							</div>
+							<div class="bar-track">
+								<div
+									class="bar-fill"
+									data-width="92"
+									style="background: var(--emerald)"
+								></div>
+							</div>
+						</div>
+						<div class="skill-row">
+							<div class="skill-top">
+								<span>JavaScript (ES6+) &amp; React / Vite</span
+								><span
+									class="badge-tag"
+									style="
+										background: rgba(6, 182, 212, 0.15);
+										color: var(--cyan);
+									"
+									>Intermediate</span
+								>
+							</div>
+							<div class="bar-track">
+								<div
+									class="bar-fill"
+									data-width="65"
+									style="background: var(--cyan)"
+								></div>
+							</div>
+						</div>
+						<div class="skill-row">
+							<div class="skill-top">
+								<span>React Native &amp; Expo SDK 54</span
+								><span
+									class="badge-tag"
+									style="
+										background: rgba(6, 182, 212, 0.15);
+										color: var(--cyan);
+									"
+									>Intermediate</span
+								>
+							</div>
+							<div class="bar-track">
+								<div
+									class="bar-fill"
+									data-width="60"
+									style="background: var(--cyan)"
+								></div>
+							</div>
+						</div>
+						<div class="skill-row">
+							<div class="skill-top">
+								<span>Tailwind CSS &amp; HTML5/CSS3</span
+								><span
+									class="badge-tag"
+									style="
+										background: rgba(6, 182, 212, 0.15);
+										color: var(--cyan);
+									"
+									>Intermediate</span
+								>
+							</div>
+							<div class="bar-track">
+								<div
+									class="bar-fill"
+									data-width="68"
+									style="background: var(--cyan)"
+								></div>
+							</div>
+						</div>
+						<div class="skill-row">
+							<div class="skill-top">
+								<span
+									>Node.js &amp; npm
+									<code
+										style="
+											color: var(--muted);
+											font-size: 11px;
+										"
+										>v25.2.1</code
+									></span
+								><span
+									class="badge-tag"
+									style="
+										background: rgba(6, 182, 212, 0.15);
+										color: var(--cyan);
+									"
+									>Intermediate</span
+								>
+							</div>
+							<div class="bar-track">
+								<div
+									class="bar-fill"
+									data-width="65"
+									style="background: var(--cyan)"
+								></div>
+							</div>
+						</div>
+						<div class="skill-row">
+							<div class="skill-top">
+								<span>Java (OOP, Encapsulation, I/O)</span
+								><span
+									class="badge-tag"
+									style="
+										background: rgba(148, 163, 184, 0.15);
+										color: var(--muted);
+									"
+									>Learning</span
+								>
+							</div>
+							<div class="bar-track">
+								<div
+									class="bar-fill"
+									data-width="28"
+									style="background: #64748b"
+								></div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Database / Networking -->
+					<div class="card">
+						<h3 class="skill-cat-title">
+							<span
+								class="cat-icon"
+								style="
+									background: rgba(139, 92, 246, 0.12);
+									color: var(--violet);
+								"
+								>◈</span
+							>
+							Database &amp; Networking
+						</h3>
+
+						<div class="skill-row">
+							<div class="skill-top">
+								<span>MySQL / MariaDB (XAMPP)</span
+								><span
+									class="badge-tag"
+									style="
+										background: rgba(16, 185, 129, 0.15);
+										color: var(--emerald);
+									"
+									>Advanced</span
+								>
+							</div>
+							<div class="bar-track">
+								<div
+									class="bar-fill"
+									data-width="88"
+									style="background: var(--emerald)"
+								></div>
+							</div>
+						</div>
+						<div class="skill-row">
+							<div class="skill-top">
+								<span>Stored Procedures &amp; Cursors</span
+								><span
+									class="badge-tag"
+									style="
+										background: rgba(6, 182, 212, 0.15);
+										color: var(--cyan);
+									"
+									>Intermediate</span
+								>
+							</div>
+							<div class="bar-track">
+								<div
+									class="bar-fill"
+									data-width="70"
+									style="background: var(--cyan)"
+								></div>
+							</div>
+						</div>
+						<div class="skill-row">
+							<div class="skill-top">
+								<span
+									>Backup, Recovery &amp; GRANT
+									Privileges</span
+								><span
+									class="badge-tag"
+									style="
+										background: rgba(6, 182, 212, 0.15);
+										color: var(--cyan);
+									"
+									>Intermediate</span
+								>
+							</div>
+							<div class="bar-track">
+								<div
+									class="bar-fill"
+									data-width="72"
+									style="background: var(--cyan)"
+								></div>
+							</div>
+						</div>
+						<div class="skill-row">
+							<div class="skill-top">
+								<span>Cisco VLANs &amp; Inter-VLAN Routing</span
+								><span
+									class="badge-tag"
+									style="
+										background: rgba(139, 92, 246, 0.15);
+										color: var(--violet);
+									"
+									>In Training</span
+								>
+							</div>
+							<div class="bar-track">
+								<div
+									class="bar-fill"
+									data-width="55"
+									style="background: var(--violet)"
+								></div>
+							</div>
+						</div>
+						<div class="skill-row">
+							<div class="skill-top">
+								<span>STP, EtherChannel, HSRP</span
+								><span
+									class="badge-tag"
+									style="
+										background: rgba(139, 92, 246, 0.15);
+										color: var(--violet);
+									"
+									>In Training</span
+								>
+							</div>
+							<div class="bar-track">
+								<div
+									class="bar-fill"
+									data-width="50"
+									style="background: var(--violet)"
+								></div>
+							</div>
+						</div>
+						<div class="skill-row">
+							<div class="skill-top">
+								<span>Wireless LAN Controllers (WLC)</span
+								><span
+									class="badge-tag"
+									style="
+										background: rgba(148, 163, 184, 0.15);
+										color: var(--muted);
+									"
+									>Learning</span
+								>
+							</div>
+							<div class="bar-track">
+								<div
+									class="bar-fill"
+									data-width="35"
+									style="background: #64748b"
+								></div>
+							</div>
+						</div>
+					</div>
+
+					<!-- AI Systems -->
+					<div class="card">
+						<h3 class="skill-cat-title">
+							<span
+								class="cat-icon"
+								style="
+									background: rgba(16, 185, 129, 0.12);
+									color: var(--emerald);
+								"
+								>◆</span
+							>
+							AI Developer Systems
+						</h3>
+
+						<div class="skill-row">
+							<div class="skill-top">
+								<span
+									>Codex CLI
+									<code
+										style="
+											color: var(--muted);
+											font-size: 11px;
+										"
+										>v0.145.0</code
+									></span
+								><span
+									class="badge-tag"
+									style="
+										background: rgba(16, 185, 129, 0.15);
+										color: var(--emerald);
+									"
+									>Configured</span
+								>
+							</div>
+							<div class="bar-track">
+								<div
+									class="bar-fill"
+									data-width="85"
+									style="background: var(--emerald)"
+								></div>
+							</div>
+						</div>
+						<div class="skill-row">
+							<div class="skill-top">
+								<span>OmniRoute Multi-Provider Proxy</span
+								><span
+									class="badge-tag"
+									style="
+										background: rgba(16, 185, 129, 0.15);
+										color: var(--emerald);
+									"
+									>Configured</span
+								>
+							</div>
+							<div class="bar-track">
+								<div
+									class="bar-fill"
+									data-width="82"
+									style="background: var(--emerald)"
+								></div>
+							</div>
+						</div>
+						<div class="skill-row">
+							<div class="skill-top">
+								<span
+									>Provider Load Balancing &amp;
+									Fallbacks</span
+								><span
+									class="badge-tag"
+									style="
+										background: rgba(6, 182, 212, 0.15);
+										color: var(--cyan);
+									"
+									>Actively Used</span
+								>
+							</div>
+							<div class="bar-track">
+								<div
+									class="bar-fill"
+									data-width="75"
+									style="background: var(--cyan)"
+								></div>
+							</div>
+						</div>
+						<div class="skill-row">
+							<div class="skill-top">
+								<span>Multi-Model Env Key Management</span
+								><span
+									class="badge-tag"
+									style="
+										background: rgba(6, 182, 212, 0.15);
+										color: var(--cyan);
+									"
+									>Actively Used</span
+								>
+							</div>
+							<div class="bar-track">
+								<div
+									class="bar-fill"
+									data-width="78"
+									style="background: var(--cyan)"
+								></div>
+							</div>
+						</div>
+						<div class="skill-row">
+							<div class="skill-top">
+								<span
+									>Claude / OpenAI / Gemini / DeepSeek /
+									Kimi</span
+								><span
+									class="badge-tag"
+									style="
+										background: rgba(6, 182, 212, 0.15);
+										color: var(--cyan);
+									"
+									>Actively Used</span
+								>
+							</div>
+							<div class="bar-track">
+								<div
+									class="bar-fill"
+									data-width="80"
+									style="background: var(--cyan)"
+								></div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- AI ENVIRONMENT -->
+		<section id="env">
+			<div class="wrap reveal">
+				<span class="eyebrow"
+					><span class="dot"></span> 03 — Developer Environment</span
+				>
+				<h2 class="section-title">AI Workflow Showcase</h2>
+				<p class="section-sub">
+					A local orchestration layer routing Codex CLI through
+					OmniRoute, so one terminal command can reach five different
+					model providers.
+				</p>
+
+				<div class="env-grid" style="margin-top: 36px">
+					<div class="terminal">
+						<div class="term-bar">
+							<span
+								class="term-dot"
+								style="background: #ef4444"
+							></span>
+							<span
+								class="term-dot"
+								style="background: #eab308"
+							></span>
+							<span
+								class="term-dot"
+								style="background: #22c55e"
+							></span>
+							<span
+								style="
+									margin-left: 8px;
+									color: var(--muted);
+									font-size: 12px;
+								"
+								>C:\Users\hashi\.codex\config.toml</span
+							>
+						</div>
+						<div class="term-body" style="min-height: auto">
+							<span class="term-out"
+								># --- OmniRoute multi-provider config ---</span
+							>
+							<span class="term-key"
+								>[model_providers.omniroute]</span
+							>
+							<span class="term-key">base_url</span> =
+							<span class="term-val"
+								>"http://localhost:20128/v1"</span
+							>
+							<span class="term-key">env_key</span> =
+							<span class="term-val">"OMNIROUTE_API_KEY"</span>
+
+							<span class="term-out"
+								># provider fallback chain</span
+							>
+							<span class="term-key">providers</span> = [
+							<span class="term-val">"claude"</span>,
+							<span class="term-val">"openai"</span>,
+							<span class="term-val">"gemini"</span>,
+							<span class="term-val">"deepseek"</span>,
+							<span class="term-val">"kimi"</span>
+							]
+							<span class="term-key">load_balancing</span> =
+							<span class="term-val">"round_robin"</span>
+							<span class="term-key">fallback_on_error</span> =
+							<span class="term-val">true</span>
+
+							<span class="term-out"># --- session ---</span>
+							<span class="term-prompt">hashi@dev-box</span
+							><span style="color: var(--muted)">:</span
+							><span class="term-path">~</span
+							><span style="color: var(--muted)">$</span> codex
+							run --provider omniroute
+							<span class="term-out"
+								>✓ routed through OmniRoute → claude
+								(primary)</span
+							>
+							<span class="term-out"
+								>✓ fallback chain armed: openai, gemini,
+								deepseek, kimi</span
+							>
+						</div>
+					</div>
+
+					<div class="env-spec">
+						<div class="env-row">
+							<span>Operating System</span
+							><span>Windows 11 Pro</span>
+						</div>
+						<div class="env-row">
+							<span>Runtime</span
+							><span>Node.js · npm v25.2.1</span>
+						</div>
+						<div class="env-row">
+							<span>Editor</span><span>VS Code</span>
+						</div>
+						<div class="env-row">
+							<span>Shell</span><span>PowerShell</span>
+						</div>
+						<div class="env-row">
+							<span>CLI Tool</span><span>Codex CLI v0.145.0</span>
+						</div>
+						<div class="env-row">
+							<span>Proxy Endpoint</span
+							><span>localhost:20128/v1</span>
+						</div>
+						<div class="env-row">
+							<span>Providers</span><span>5 configured</span>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- PROJECTS -->
+		<section id="projects">
+			<div class="wrap reveal">
+				<span class="eyebrow"
+					><span class="dot"></span> 04 — Projects</span
+				>
+				<h2 class="section-title">Featured Work</h2>
+				<p class="section-sub">
+					Four projects spanning mobile apps, network infrastructure,
+					database engineering, and AI tooling.
+				</p>
+
+				<div class="filter-row" id="filterRow">
+					<button class="tab-btn active" data-filter="all">
+						All
+					</button>
+					<button class="tab-btn" data-filter="biz">
+						Business Systems
+					</button>
+					<button class="tab-btn" data-filter="web">
+						Web / Mobile
+					</button>
+					<button class="tab-btn" data-filter="net">
+						Networks / Databases
+					</button>
+					<button class="tab-btn" data-filter="ai">
+						AI Automation
+					</button>
+				</div>
+
+				<div class="proj-grid" id="projGrid">
+					<div
+						class="card proj-card proj-featured"
+						data-cat="biz"
+						data-idx="4"
+					>
+						<span class="featured-ribbon">★ Client Case Study</span>
+						<div class="proj-thumb">
+							<img
+								src="repcon-supply.png"
+								alt="Screenshot placeholder — replace with a real screenshot of REPCON General Supply Management System"
+								onerror="
+									this.parentElement.innerHTML =
+										'&lt;div style=&quot;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--muted);font-size:12px;font-family:JetBrains Mono,monospace;&quot;&gt;\ud83d\udcf7&lt;span&gt;Add screenshot&lt;/span&gt;&lt;/div&gt;'
+								"
+							/>
+						</div>
+						<span
+							class="proj-tag"
+							style="
+								background: rgba(16, 185, 129, 0.12);
+								color: var(--emerald);
+							"
+							>Full-Stack Business Application</span
+						>
+						<h3 class="proj-title">
+							REPCON General Supply Management System
+						</h3>
+						<p class="proj-desc">
+							A real-world system built for Repcon General Supply
+							(Amani Street, Dar es Salaam) that digitizes manual
+							inventory, streamlines order processing across
+							variable product sizing like bulk paper roll supply,
+							and centralizes client registration and
+							transactional records.
+						</p>
+						<div class="tech-pills">
+							<span class="tech-pill">Python</span
+							><span class="tech-pill">Django</span
+							><span class="tech-pill">HTML5/CSS3</span
+							><span class="tech-pill">Supply Chain Systems</span>
+						</div>
+						<a
+							href="https://homscomputing.pythonanywhere.com/"
+							target="_blank"
+							rel="noopener"
+							onclick="event.stopPropagation()"
+							style="
+								display: inline-flex;
+								align-items: center;
+								gap: 6px;
+								margin-top: 16px;
+								font-size: 13px;
+								font-weight: 600;
+								color: var(--emerald);
+							"
+						>
+							↗ Visit Live Site
+						</a>
+					</div>
+
+					<div class="card proj-card" data-cat="web" data-idx="0">
+						<span
+							class="proj-tag"
+							style="
+								background: rgba(6, 182, 212, 0.12);
+								color: var(--cyan);
+							"
+							>Mobile App Development</span
+						>
+						<div class="proj-thumb">
+							<img
+								src="cool-note.png"
+								alt="Screenshot placeholder — replace with a real screenshot of Cool-Note Mobile Application"
+								onerror="
+									this.parentElement.innerHTML =
+										'&lt;div style=&quot;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--muted);font-size:12px;font-family:JetBrains Mono,monospace;&quot;&gt;\ud83d\udcf7&lt;span&gt;Add screenshot&lt;/span&gt;&lt;/div&gt;'
+								"
+							/>
+						</div>
+						<h3 class="proj-title">Cool-Note Mobile Application</h3>
+						<p class="proj-desc">
+							A modular cross-platform note-taking app engineered
+							with clean UI architecture and local storage sync.
+						</p>
+						<div class="tech-pills">
+							<span class="tech-pill">React Native</span
+							><span class="tech-pill">Expo SDK 54</span
+							><span class="tech-pill">Tailwind CSS</span>
+						</div>
+					</div>
+
+					<div class="card proj-card" data-cat="net" data-idx="1">
+						<span
+							class="proj-tag"
+							style="
+								background: rgba(139, 92, 246, 0.12);
+								color: var(--violet);
+							"
+							>Network Infrastructure</span
+						>
+						<div class="proj-thumb">
+							<img
+								src="packet.png"
+								alt="Screenshot placeholder — replace with a real screenshot of Enterprise Network Topology &amp; VLAN Simulation"
+								onerror="
+									this.parentElement.innerHTML =
+										'&lt;div style=&quot;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--muted);font-size:12px;font-family:JetBrains Mono,monospace;&quot;&gt;\ud83d\udcf7&lt;span&gt;Add screenshot&lt;/span&gt;&lt;/div&gt;'
+								"
+							/>
+						</div>
+						<h3 class="proj-title">
+							Enterprise Network Topology &amp; VLAN Simulation
+						</h3>
+						<p class="proj-desc">
+							A field-tested enterprise network layout simulating
+							multi-department communication, redundancy, and
+							secure routing.
+						</p>
+						<div class="tech-pills">
+							<span class="tech-pill">Cisco Packet Tracer</span
+							><span class="tech-pill">VLANs</span
+							><span class="tech-pill">STP</span
+							><span class="tech-pill">EtherChannel</span>
+						</div>
+					</div>
+
+					<div class="card proj-card" data-cat="net" data-idx="2">
+						<span
+							class="proj-tag"
+							style="
+								background: rgba(139, 92, 246, 0.12);
+								color: var(--violet);
+							"
+							>Database Engineering</span
+						>
+						<div class="proj-thumb">
+							<img
+								src="mysql-rdbms.png"
+								alt="Screenshot placeholder — replace with a real screenshot of Advanced MySQL RDBMS &amp; Recovery Suite"
+								onerror="
+									this.parentElement.innerHTML =
+										'&lt;div style=&quot;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--muted);font-size:12px;font-family:JetBrains Mono,monospace;&quot;&gt;\ud83d\udcf7&lt;span&gt;Add screenshot&lt;/span&gt;&lt;/div&gt;'
+								"
+							/>
+						</div>
+						<h3 class="proj-title">
+							Advanced MySQL RDBMS &amp; Recovery Suite
+						</h3>
+						<p class="proj-desc">
+							A normalized multi-table relational schema with
+							automated business logic via procedures/cursors and
+							disaster recovery protocols.
+						</p>
+						<div class="tech-pills">
+							<span class="tech-pill">MySQL</span
+							><span class="tech-pill">MariaDB</span
+							><span class="tech-pill">Stored Procedures</span
+							><span class="tech-pill">XAMPP</span>
+						</div>
+					</div>
+
+					<div class="card proj-card" data-cat="ai" data-idx="3">
+						<span
+							class="proj-tag"
+							style="
+								background: rgba(16, 185, 129, 0.12);
+								color: var(--emerald);
+							"
+							>AI Developer Systems</span
+						>
+						<div
+							class="proj-thumb"
+							style="border-style: solid; background: #0a0f19"
+						>
+							<svg
+								viewBox="0 0 320 180"
+								xmlns="http://www.w3.org/2000/svg"
+								style="
+									width: 100%;
+									height: 100%;
+									display: block;
+								"
+							>
+								<circle
+									cx="60"
+									cy="90"
+									r="26"
+									fill="rgba(16,185,129,0.14)"
+									stroke="#10B981"
+									stroke-width="1.5"
+								/>
+								<text
+									x="60"
+									y="94"
+									text-anchor="middle"
+									font-family="JetBrains Mono, monospace"
+									font-size="9"
+									fill="#10B981"
+								>
+									Codex CLI
+								</text>
+								<g stroke="#233047" stroke-width="1.5">
+									<line x1="86" y1="80" x2="180" y2="30" />
+									<line x1="86" y1="86" x2="180" y2="65" />
+									<line x1="86" y1="92" x2="180" y2="100" />
+									<line x1="86" y1="98" x2="180" y2="135" />
+									<line x1="86" y1="104" x2="180" y2="160" />
+								</g>
+								<rect
+									x="180"
+									y="18"
+									width="118"
+									height="24"
+									rx="6"
+									fill="rgba(6,182,212,0.1)"
+									stroke="#06B6D4"
+									stroke-width="1"
+								/>
+								<text
+									x="239"
+									y="34"
+									text-anchor="middle"
+									font-family="JetBrains Mono, monospace"
+									font-size="9"
+									fill="#06B6D4"
+								>
+									Claude
+								</text>
+								<rect
+									x="180"
+									y="53"
+									width="118"
+									height="24"
+									rx="6"
+									fill="rgba(6,182,212,0.1)"
+									stroke="#06B6D4"
+									stroke-width="1"
+								/>
+								<text
+									x="239"
+									y="69"
+									text-anchor="middle"
+									font-family="JetBrains Mono, monospace"
+									font-size="9"
+									fill="#06B6D4"
+								>
+									OpenAI
+								</text>
+								<rect
+									x="180"
+									y="88"
+									width="118"
+									height="24"
+									rx="6"
+									fill="rgba(139,92,246,0.1)"
+									stroke="#8B5CF6"
+									stroke-width="1"
+								/>
+								<text
+									x="239"
+									y="104"
+									text-anchor="middle"
+									font-family="JetBrains Mono, monospace"
+									font-size="9"
+									fill="#8B5CF6"
+								>
+									Gemini
+								</text>
+								<rect
+									x="180"
+									y="123"
+									width="118"
+									height="24"
+									rx="6"
+									fill="rgba(139,92,246,0.1)"
+									stroke="#8B5CF6"
+									stroke-width="1"
+								/>
+								<text
+									x="239"
+									y="139"
+									text-anchor="middle"
+									font-family="JetBrains Mono, monospace"
+									font-size="9"
+									fill="#8B5CF6"
+								>
+									DeepSeek
+								</text>
+								<rect
+									x="180"
+									y="148"
+									width="118"
+									height="24"
+									rx="6"
+									fill="rgba(148,163,184,0.1)"
+									stroke="#64748b"
+									stroke-width="1"
+								/>
+								<text
+									x="239"
+									y="164"
+									text-anchor="middle"
+									font-family="JetBrains Mono, monospace"
+									font-size="9"
+									fill="#94A3B8"
+								>
+									Kimi
+								</text>
+								<circle cx="60" cy="90" r="3" fill="#10B981" />
+							</svg>
+						</div>
+						<h3 class="proj-title">
+							OmniRoute + Codex CLI Orchestration Hub
+						</h3>
+						<p class="proj-desc">
+							A local developer environment routing Codex CLI
+							commands through an OmniRoute proxy to leverage
+							multiple AI models dynamically.
+						</p>
+						<div class="tech-pills">
+							<span class="tech-pill">Node.js</span
+							><span class="tech-pill">PowerShell</span
+							><span class="tech-pill">CLI</span
+							><span class="tech-pill">Multi-Model APIs</span>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- PROJECT MODAL -->
+		<div class="modal-overlay" id="modalOverlay">
+			<div class="modal-box">
+				<button class="modal-close" id="modalClose" aria-label="Close">
+					&times;
+				</button>
+				<span
+					class="proj-tag"
+					id="modalTag"
+					style="
+						background: rgba(6, 182, 212, 0.12);
+						color: var(--cyan);
+					"
+				></span>
+				<h3
+					id="modalTitle"
+					style="font-size: 22px; margin: 14px 0 12px"
+				></h3>
+				<p
+					id="modalDesc"
+					style="
+						color: var(--muted);
+						line-height: 1.7;
+						font-size: 14.5px;
+						margin-bottom: 18px;
+					"
+				></p>
+				<div class="tech-pills" id="modalTech"></div>
+				<a
+					id="modalLink"
+					href="#"
+					target="_blank"
+					rel="noopener"
+					style="
+						display: none;
+						align-items: center;
+						gap: 6px;
+						margin-top: 20px;
+						font-size: 13.5px;
+						font-weight: 600;
+						color: var(--emerald);
+					"
+				>
+					↗ Visit Live Site
+				</a>
+			</div>
+		</div>
+
+		<!-- LEADERSHIP -->
+		<section id="leadership">
+			<div class="wrap reveal">
+				<span class="eyebrow"
+					><span class="dot"></span> 05 — Leadership</span
+				>
+				<h2 class="section-title">Institutional Role</h2>
+
+				<div class="lead-wrap" style="margin-top: 36px">
+					<div class="card">
+						<div class="lead-badge" style="margin-bottom: 18px">
+							◆ Institutional Leadership
+						</div>
+						<h3 style="font-size: 22px; margin-bottom: 10px">
+							Governance &amp; Executive Representation
+						</h3>
+						<p
+							style="
+								color: var(--muted);
+								font-size: 14.5px;
+								line-height: 1.7;
+							"
+						>
+							I lead at an institutional level — presiding over
+							formal proceedings, upholding procedural order, and
+							representing a broader body at an executive level.
+							It's leadership grounded in the same discipline I
+							bring to system design.
+						</p>
+					</div>
+
+					<div class="card">
+						<div class="lead-item">
+							<div class="lead-num">01</div>
+							<div>
+								<h4>Governance &amp; Rule Enforcement</h4>
+								<p>
+									I preside over formal proceedings and uphold
+									procedural order.
+								</p>
+							</div>
+						</div>
+						<div class="lead-item">
+							<div class="lead-num">02</div>
+							<div>
+								<h4>Committee Oversight</h4>
+								<p>
+									I coordinate committee work and budget
+									deliberations across the wider body.
+								</p>
+							</div>
+						</div>
+						<div class="lead-item">
+							<div class="lead-num">03</div>
+							<div>
+								<h4>Public Speaking &amp; Representation</h4>
+								<p>
+									I serve as the executive voice of that body
+									in high-stakes settings.
+								</p>
+							</div>
+						</div>
+						<div class="lead-item">
+							<div class="lead-num">04</div>
+							<div>
+								<h4>Agency Strategy &amp; Market Analysis</h4>
+								<p>
+									I develop pricing and promotional frameworks
+									for delivering web engineering services to
+									client businesses.
+								</p>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- CONTACT / FOOTER -->
+		<footer id="contact">
+			<div class="wrap">
+				<div style="text-align: center; margin-bottom: 40px">
+					<span class="eyebrow"
+						><span class="dot"></span> 06 — Contact</span
+					>
+					<h2 class="section-title">Let's build something.</h2>
+				</div>
+
+				<div class="contact-term terminal">
+					<div class="term-bar">
+						<span
+							class="term-dot"
+							style="background: #ef4444"
+						></span>
+						<span
+							class="term-dot"
+							style="background: #eab308"
+						></span>
+						<span
+							class="term-dot"
+							style="background: #22c55e"
+						></span>
+						<span
+							style="
+								margin-left: 8px;
+								color: var(--muted);
+								font-size: 12px;
+							"
+							>hashi@dev-box: ~</span
+						>
+					</div>
+					<div class="term-body" style="min-height: auto">
+						<span class="term-prompt">hashi@dev-box</span
+						><span style="color: var(--muted)">:</span
+						><span class="term-path">~</span
+						><span style="color: var(--muted)">$</span> ./connect
+						--with=you
+						<span class="term-out">Opening channels...</span>
+						<span class="term-key">email</span> →
+						<a
+							href="mailto:hashim0m4r@gmail.com"
+							style="color: var(--emerald)"
+							>hashim0m4r@gmail.com</a
+						>
+						<span class="term-key">github</span> →
+						<a
+							href="https://github.com/HOMscomputing"
+							style="color: var(--cyan)"
+							target="_blank"
+							rel="noopener"
+							>github.com/HOMscomputing</a
+						>
+						<span class="term-key">whatsapp</span> →
+						<a
+							href="https://wa.me/255750444588"
+							style="color: var(--cyan)"
+							target="_blank"
+							rel="noopener"
+							>+255 750 444 588</a
+						>
+						<span class="term-key">call</span> →
+						<a href="tel:+255716444588" style="color: var(--cyan)"
+							>+255 716 444 588</a
+						>
+						<span class="term-key">status</span> →
+						<span style="color: var(--emerald)"
+							>available for full-stack &amp; systems
+							projects</span
+						>
+					</div>
+				</div>
+
+				<div class="card" style="max-width: 640px; margin: 0 auto 50px">
+					<h3 style="font-size: 18px; margin-bottom: 6px">
+						Send a message
+					</h3>
+					<p
+						style="
+							color: var(--muted);
+							font-size: 13.5px;
+							margin-bottom: 22px;
+						"
+					>
+						Goes straight to my inbox — no account or login needed.
+					</p>
+
+					<form id="contactForm">
+						<div
+							style="
+								display: flex;
+								flex-direction: column;
+								gap: 14px;
+							"
+						>
+							<div>
+								<label
+									for="cf-name"
+									style="
+										display: block;
+										font-size: 12.5px;
+										color: var(--muted);
+										margin-bottom: 6px;
+									"
+									>Name</label
+								>
+								<input
+									id="cf-name"
+									name="name"
+									type="text"
+									required
+									style="
+										width: 100%;
+										padding: 11px 14px;
+										border-radius: 9px;
+										background: rgba(255, 255, 255, 0.03);
+										border: 1px solid var(--border);
+										color: var(--text);
+										font-family:
+											&quot;Inter&quot;, sans-serif;
+										font-size: 14px;
+									"
+								/>
+							</div>
+							<div>
+								<label
+									for="cf-email"
+									style="
+										display: block;
+										font-size: 12.5px;
+										color: var(--muted);
+										margin-bottom: 6px;
+									"
+									>Your email</label
+								>
+								<input
+									id="cf-email"
+									name="email"
+									type="email"
+									required
+									style="
+										width: 100%;
+										padding: 11px 14px;
+										border-radius: 9px;
+										background: rgba(255, 255, 255, 0.03);
+										border: 1px solid var(--border);
+										color: var(--text);
+										font-family:
+											&quot;Inter&quot;, sans-serif;
+										font-size: 14px;
+									"
+								/>
+							</div>
+							<div>
+								<label
+									for="cf-message"
+									style="
+										display: block;
+										font-size: 12.5px;
+										color: var(--muted);
+										margin-bottom: 6px;
+									"
+									>Message</label
+								>
+								<textarea
+									id="cf-message"
+									name="message"
+									rows="4"
+									required
+									style="
+										width: 100%;
+										padding: 11px 14px;
+										border-radius: 9px;
+										background: rgba(255, 255, 255, 0.03);
+										border: 1px solid var(--border);
+										color: var(--text);
+										font-family:
+											&quot;Inter&quot;, sans-serif;
+										font-size: 14px;
+										resize: vertical;
+									"
+								></textarea>
+							</div>
+							<button
+								type="submit"
+								id="cfSubmitBtn"
+								class="btn btn-primary"
+								style="justify-content: center; margin-top: 4px"
+							>
+								Send Message
+							</button>
+							<p
+								id="cfStatus"
+								style="
+									font-size: 12.5px;
+									text-align: center;
+									margin: 0;
+									min-height: 1.2em;
+								"
+							></p>
+							<p
+								style="
+									font-size: 11.5px;
+									color: #64748b;
+									text-align: center;
+									margin: 0;
+								"
+							>
+								First-ever message triggers a one-time
+								confirmation email to
+								<span class="mono">hashim0m4r@gmail.com</span>
+								to activate delivery — after that it's
+								automatic. Prefer not to wait?
+								<a
+									href="mailto:hashim0m4r@gmail.com"
+									style="color: var(--emerald)"
+									>Email me directly</a
+								>.
+							</p>
+						</div>
+					</form>
+				</div>
+
+				<div class="footer-links">
+					<a
+						href="https://github.com/HOMscomputing"
+						target="_blank"
+						rel="noopener"
+						>↗ GitHub</a
+					>
+					<a
+						href="https://wa.me/255750444588"
+						target="_blank"
+						rel="noopener"
+						>💬 WhatsApp</a
+					>
+					<a href="tel:+255716444588">📞 Call</a>
+					<a href="mailto:hashim0m4r@gmail.com">✉ Email</a>
+					<a href="#projects">↑ Back to Projects</a>
+				</div>
+
+				<div class="footer-bottom">
+					© 2026 Hashim Omar Mohamed · @hashim0m4r · Dar es Salaam,
+					Tanzania
+				</div>
+			</div>
+		</footer>
+
+		<script>
+			// ---------- opening boot animation ----------
+			const introOverlay = document.getElementById("introOverlay");
+			const introContent = document.getElementById("introContent");
+			const bootSeq = [
+				{ text: "initializing dev-box...", ok: false },
+				{ text: "loading profile: hashim_omar_mohamed", ok: false },
+				{
+					text: "mounting modules: django · react · react-native · cisco · omniroute",
+					ok: false,
+				},
+				{ text: "connection secure ✓ ready.", ok: true },
+			];
+
+			function runIntro(i) {
+				if (i >= bootSeq.length) {
+					setTimeout(() => {
+						introOverlay.classList.add("hide");
+						document.body.classList.remove("no-scroll");
+					}, 350);
+					return;
+				}
+				const line = document.createElement("div");
+				line.className = "line" + (bootSeq[i].ok ? " ok" : "");
+				line.textContent = bootSeq[i].text;
+				introContent.appendChild(line);
+				setTimeout(
+					() => runIntro(i + 1),
+					i === bootSeq.length - 1 ? 420 : 340,
+				);
+			}
+			runIntro(0);
+
+			// ---------- typing title animation ----------
+			const titles = [
+				"Full-Stack Web Developer",
+				"AI Development Systems Architect",
+				"Cisco Network Engineer in Training",
+				"Student Leader & Public Speaker",
+			];
+			const typedEl = document.getElementById("typedText");
+			let ti = 0,
+				ci = 0,
+				deleting = false;
+
+			function typeLoop() {
+				const current = titles[ti];
+				if (!deleting) {
+					ci++;
+					typedEl.textContent = current.slice(0, ci);
+					if (ci === current.length) {
+						deleting = true;
+						setTimeout(typeLoop, 1400);
+						return;
+					}
+				} else {
+					ci--;
+					typedEl.textContent = current.slice(0, ci);
+					if (ci === 0) {
+						deleting = false;
+						ti = (ti + 1) % titles.length;
+					}
+				}
+				setTimeout(typeLoop, deleting ? 35 : 55);
+			}
+			typeLoop();
+
+			// ---------- hero terminal boot sequence (signature element) ----------
+			const termLines = [
+				{ p: "whoami" },
+				{ o: "hashim_omar_mohamed" },
+				{ p: "cat identity.txt" },
+				{ o: "role     : Full-Stack Developer / Systems Architect" },
+				{ o: "location : Dar es Salaam, Tanzania" },
+				{ o: "stack    : Django · React · MySQL · Cisco · OmniRoute" },
+				{ p: "ls ./leadership" },
+				{ o: "governance_and_leadership.exe       [active]" },
+				{ p: "echo $STATUS" },
+				{ o: "available_for_projects = true" },
+			];
+			const termLog = document.getElementById("termLog");
+
+			function renderTermLine(line, cb) {
+				const div = document.createElement("div");
+				if (line.p) {
+					div.innerHTML =
+						'<span class="term-prompt">hashi@dev-box</span><span style="color:var(--muted)">:</span><span class="term-path">~</span><span style="color:var(--muted)">$</span> ';
+					termLog.appendChild(div);
+					let i = 0;
+					const cmdSpan = document.createElement("span");
+					cmdSpan.className = "term-key";
+					div.appendChild(cmdSpan);
+					const iv = setInterval(() => {
+						cmdSpan.textContent += line.p[i];
+						i++;
+						if (i >= line.p.length) {
+							clearInterval(iv);
+							setTimeout(cb, 220);
+						}
+					}, 28);
+				} else {
+					div.className = "term-out";
+					div.textContent = line.o;
+					termLog.appendChild(div);
+					setTimeout(cb, 260);
+				}
+			}
+
+			function bootTerminal(idx) {
+				if (idx >= termLines.length) return;
+				renderTermLine(termLines[idx], () => bootTerminal(idx + 1));
+			}
+			setTimeout(() => bootTerminal(0), 500);
+
+			// ---------- reveal on scroll ----------
+			const revealEls = document.querySelectorAll(".reveal");
+			const io = new IntersectionObserver(
+				(entries) => {
+					entries.forEach((en) => {
+						if (en.isIntersecting) en.target.classList.add("in");
+					});
+				},
+				{ threshold: 0.12 },
+			);
+			revealEls.forEach((el) => io.observe(el));
+
+			// ---------- skill bar fill on view ----------
+			const bars = document.querySelectorAll(".bar-fill");
+			const barIO = new IntersectionObserver(
+				(entries) => {
+					entries.forEach((en) => {
+						if (en.isIntersecting) {
+							en.target.style.width =
+								en.target.dataset.width + "%";
+							barIO.unobserve(en.target);
+						}
+					});
+				},
+				{ threshold: 0.4 },
+			);
+			bars.forEach((b) => barIO.observe(b));
+
+			// ---------- project filter ----------
+			const filterBtns = document.querySelectorAll(".tab-btn");
+			const projCards = document.querySelectorAll(".proj-card");
+			filterBtns.forEach((btn) => {
+				btn.addEventListener("click", () => {
+					filterBtns.forEach((b) => b.classList.remove("active"));
+					btn.classList.add("active");
+					const f = btn.dataset.filter;
+					projCards.forEach((card) => {
+						if (f === "all" || card.dataset.cat === f)
+							card.classList.remove("proj-hide");
+						else card.classList.add("proj-hide");
+					});
+				});
+			});
+
+			// ---------- contact form ----------
+			const contactForm = document.getElementById("contactForm");
+			const cfStatus = document.getElementById("cfStatus");
+			const cfBtn = document.getElementById("cfSubmitBtn");
+
+			contactForm.addEventListener("submit", async (e) => {
+				e.preventDefault();
+				cfBtn.disabled = true;
+				cfBtn.textContent = "Sending...";
+				cfStatus.textContent = "";
+
+				const payload = {
+					name: document.getElementById("cf-name").value,
+					email: document.getElementById("cf-email").value,
+					message: document.getElementById("cf-message").value,
+					_subject: "New message from portfolio site",
+				};
+
+				try {
+					const res = await fetch(
+						"https://formsubmit.co/ajax/hashim0m4r@gmail.com",
+						{
+							method: "POST",
+							headers: {
+								"Content-Type": "application/json",
+								Accept: "application/json",
+							},
+							body: JSON.stringify(payload),
+						},
+					);
+					if (!res.ok)
+						throw new Error("Request failed: " + res.status);
+					cfStatus.style.color = "var(--emerald)";
+					cfStatus.textContent =
+						"Sent — thanks! I'll get back to you soon.";
+					contactForm.reset();
+				} catch (err) {
+					cfStatus.style.color = "#f87171";
+					cfStatus.textContent =
+						"Couldn't send automatically — please email hashim0m4r@gmail.com directly instead.";
+				} finally {
+					cfBtn.disabled = false;
+					cfBtn.textContent = "Send Message";
+				}
+			});
+
+			// ---------- project modal ----------
+			const projectData = [
+				{
+					tag: "Mobile App Development",
+					color: "cyan",
+					title: "Cool-Note Mobile Application",
+					desc: "A modular cross-platform note-taking application engineered with clean UI architecture and local storage sync. Built to explore offline-first patterns and a component system that scales cleanly across screen sizes.",
+					tech: ["React Native", "Expo SDK 54", "Tailwind CSS"],
+				},
+				{
+					tag: "Network Infrastructure",
+					color: "violet",
+					title: "Enterprise Network Topology & VLAN Simulation",
+					desc: "A field-tested enterprise network layout simulating multi-department communication, redundancy, and secure routing protocols — designed and validated entirely in Cisco Packet Tracer.",
+					tech: [
+						"Cisco Packet Tracer",
+						"VLANs",
+						"STP",
+						"EtherChannel",
+						"Inter-VLAN Routing",
+					],
+				},
+				{
+					tag: "Database Engineering",
+					color: "violet",
+					title: "Advanced MySQL RDBMS & Recovery Suite",
+					desc: "A normalized multi-table relational schema featuring automated business logic via stored procedures and cursors, plus disaster recovery backup protocols built and tested on XAMPP.",
+					tech: [
+						"MySQL",
+						"MariaDB",
+						"Stored Procedures",
+						"Cursors",
+						"XAMPP",
+					],
+				},
+				{
+					tag: "AI Developer Systems",
+					color: "emerald",
+					title: "OmniRoute + Codex CLI Orchestration Hub",
+					desc: "A local developer environment configuration routing Codex CLI commands through an OmniRoute proxy server to leverage multiple AI models dynamically — Claude, OpenAI, Gemini, DeepSeek, and Kimi, all from one CLI.",
+					tech: [
+						"Node.js",
+						"PowerShell",
+						"CLI",
+						"Multi-Model APIs",
+						"Windows 11",
+					],
+				},
+				{
+					tag: "Full-Stack Business Application",
+					color: "emerald",
+					title: "REPCON General Supply Management System",
+					desc: "A production system built for Repcon General Supply on Amani Street, Dar es Salaam. It replaces manual, paper-based inventory tracking with a Django-powered order workflow that handles variable product specifications — like bulk paper roll sizing — end to end, from client registration through order entry and status tracking. Frontend forms were styled for fast, intuitive use by local business staff who aren't necessarily technical.",
+					tech: [
+						"Python",
+						"Django",
+						"HTML5/CSS3",
+						"Supply Chain Systems",
+					],
+					url: "https://homscomputing.pythonanywhere.com/",
+				},
+			];
+
+			const overlay = document.getElementById("modalOverlay");
+			const modalTag = document.getElementById("modalTag");
+			const modalTitle = document.getElementById("modalTitle");
+			const modalDesc = document.getElementById("modalDesc");
+			const modalTech = document.getElementById("modalTech");
+			const modalLink = document.getElementById("modalLink");
+			const colorMap = {
+				cyan: "6,182,212",
+				violet: "139,92,246",
+				emerald: "16,185,129",
+			};
+
+			projCards.forEach((card) => {
+				card.addEventListener("click", () => {
+					const data = projectData[card.dataset.idx];
+					const rgb = colorMap[data.color];
+					modalTag.textContent = data.tag;
+					modalTag.style.background = `rgba(${rgb},0.14)`;
+					modalTag.style.color = `rgb(${rgb})`;
+					modalTitle.textContent = data.title;
+					modalDesc.textContent = data.desc;
+					modalTech.innerHTML = data.tech
+						.map((t) => `<span class="tech-pill">${t}</span>`)
+						.join("");
+					if (data.url) {
+						modalLink.href = data.url;
+						modalLink.style.display = "inline-flex";
+					} else {
+						modalLink.style.display = "none";
+					}
+					overlay.classList.add("open");
+				});
+			});
+			document
+				.getElementById("modalClose")
+				.addEventListener("click", () =>
+					overlay.classList.remove("open"),
+				);
+			overlay.addEventListener("click", (e) => {
+				if (e.target === overlay) overlay.classList.remove("open");
+			});
+			document.addEventListener("keydown", (e) => {
+				if (e.key === "Escape") overlay.classList.remove("open");
+			});
+		</script>
+	</body>
+</html>
